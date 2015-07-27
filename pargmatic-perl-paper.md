@@ -66,7 +66,7 @@ Ho здесь есть приятные сюрпризы, которые ожи�
 
 Использование perl регэкспов
 
-Помимо обычно plain текстовых проверок можно задавать проверки с помощью регулярных выражений. Пусть у нас есть роут /version возвращающий версию приложения в виде Foo.Bar.Baz , где каждый из элеменотов -  целое число.
+Помимо обычно plain текстовых проверок можно задавать проверки с помощью регулярных выражений. Пусть у нас есть роут /version возвращающий версию приложения в виде `version Foo.Bar.Baz` , где каждый из элеменотов -  целое число.
 
 Несложно написать проверку с помощью SWAT для такого кейса:
 
@@ -74,6 +74,21 @@ Ho здесь есть приятные сюрпризы, которые ожи�
 $ cat myapp/version/get.txt
  
 200 OK
-regexp: (\d+)\.(\d+)\.(\d+)
+regexp: version (\d+\.\d+\.\d+)
+
+$ swat myapp/ 127.0.0.1
+/home/vagrant/.swat/reports/127.0.0.1/version/00.t ..
+# start swat for 127.0.0.1//version | is swat package 0
+# swat version v0.1.19 | debug 0 | try num 2 | ignore http errors 0
+ok 1 - successfull response from GET 127.0.0.1/version
+# data file: /home/vagrant/.swat/reports/127.0.0.1//version/content.GET.txt
+ok 2 - GET /version returns 200 OK
+ok 3 - GET /version returns data matching version (\d+\.\d+\.\d+)
+# line found: 1.2.4
+1..3
+ok
+All tests successful.
+Files=1, Tests=3,  0 wallclock secs ( 0.02 usr  0.00 sys +  0.01 cusr  0.00 csys =  0.03 CPU)
+Result: PASS
 
 ```
